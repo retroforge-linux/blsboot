@@ -76,6 +76,14 @@ Needs clang, lld and make.
 
 That makes `blsbootaa64.efi`. No edk2 or gnu-efi is needed.
 
+## Testing
+
+    make test
+
+This boots the loader in QEMU on U-Boot, edk2 and OpenABL 1.4, from disks with two slots, and checks which slot
+and devicetree start, the tries, and the picker. It needs docker or podman and nothing else, on any host. The
+first run builds the container too. `tests/run.sh openabl` runs only the cases with that word in their name.
+
 ## License
 
 GPL-3.0-or-later, as the OpenABL code it is built with. libdeflate is MIT.

@@ -36,7 +36,7 @@ FLAGS  := -target aarch64-unknown-windows $(COMMON) -fno-math-errno -std=gnu11 -
 	-I$(LIBDEFLATE)
 LD_FLAGS := -target aarch64-w64-windows-gnu -march=armv8-a+crc $(COMMON) -DFREESTANDING -DLIBDEFLATE_NO_LIBC_FALLBACKS
 
-.PHONY: all clean
+.PHONY: all test clean
 all: blsbootaa64.efi
 
 blsbootaa64.efi: $(OWN_SRCS:%.c=$(OBJ)/%.o) $(OABL_SRCS:%.c=$(OBJ)/openabl/%.o) \
@@ -56,6 +56,10 @@ $(OBJ)/openabl/%.o: $(OPENABL)/%.c
 $(OBJ)/libdeflate/%.o: $(LIBDEFLATE)/%.c
 	@mkdir -p $(@D)
 	$(CC) $(LD_FLAGS) -Wall -c $< -o $@
+
+# In a container, with its own compiler (tests/run.sh).
+test:
+	tests/run.sh
 
 clean:
 	rm -rf $(OBJ) blsbootaa64.efi
