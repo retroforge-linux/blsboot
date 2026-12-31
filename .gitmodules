@@ -1,0 +1,6 @@
+[submodule "OpenABL"]
+	path = OpenABL
+	url = https://github.com/OpenHandheldCollective/OpenABL.git
+[submodule "libdeflate"]
+	path = libdeflate
+	url = https://github.com/ebiggers/libdeflate.git
